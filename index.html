@@ -228,8 +228,10 @@ document.getElementById("lbl-de").textContent = CONFIG.de;
 // Construir la galería
 const grid = document.getElementById("grid");
 CONFIG.items.forEach((it, i) => {
-  const btn = document.createElement("button");
+  const isLink = !(it.type === "dibujo" || it.type === "foto");
+  const btn = document.createElement(isLink ? "a" : "button");
   btn.className = "item";
+  if (isLink) { btn.href = it.link; btn.target = "_blank"; btn.rel = "noopener"; btn.style.textDecoration = "none"; btn.style.color = "inherit"; }
   btn.style.transitionDelay = (i * 0.06) + "s";
 
   let visual;
@@ -241,7 +243,7 @@ CONFIG.items.forEach((it, i) => {
   }
 
   btn.innerHTML = `<div class="visual">${visual}</div><span class="pill">${LABELS[it.type]}</span>`;
-  btn.addEventListener("click", () => openItem(it));
+  if (!isLink) btn.addEventListener("click", () => openItem(it));
   grid.appendChild(btn);
 });
 
