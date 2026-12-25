@@ -241,18 +241,24 @@ CONFIG.items.forEach((it, i) => {
   }
 
   btn.innerHTML = `<div class="visual">${visual}</div><span class="pill">${LABELS[it.type]}</span>`;
-  btn.addEventListener("click", () => open(it));
+  btn.addEventListener("click", () => openItem(it));
   grid.appendChild(btn);
 });
 
-function open(it) {
+function openItem(it) {
   if (it.type === "dibujo" || it.type === "foto") {
     const lb = document.getElementById("lightbox");
     document.getElementById("lb-img").src = it.img;
     lb.classList.add("show");
   } else {
     // Abre el enlace (YouTube, YouTube Music, Google Maps, etc.)
-    window.open(it.link, "_blank", "noopener");
+    const a = document.createElement("a");
+    a.href = it.link;
+    a.target = "_blank";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
 }
 
